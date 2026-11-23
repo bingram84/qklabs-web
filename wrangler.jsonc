@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "rough-night-d080",
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-11",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "none",
+    "not_found_handling": "single-page-application"
+  }
+}
