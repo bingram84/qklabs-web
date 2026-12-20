@@ -1,5 +1,6 @@
 import React from 'react';
 import { ActiveView } from '../types';
+import { FARM_PAGE, FEATHERS_PAGE } from '../routes';
 
 interface FooterProps {
   onNav: (view: ActiveView, sectionId?: string) => void;
@@ -35,20 +36,20 @@ export const Footer: React.FC<FooterProps> = ({ onNav }) => {
             <div className="text-xs font-mono text-white uppercase tracking-wider">Software</div>
             <ul className="space-y-1.5 text-xs">
               <li>
-                <button
-                  onClick={() => onNav('home', 'flagship')}
+                <a
+                  href={FARM_PAGE}
                   className="hover:text-emerald-400 transition-colors cursor-pointer text-left"
                 >
                   QK Farm Management
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNav('home', 'pricing')}
+                <a
+                  href={`${FARM_PAGE}#pricing`}
                   className="hover:text-emerald-400 transition-colors cursor-pointer text-left"
                 >
-                  Plans & Pricing
-                </button>
+                  Farm Plans & Pricing
+                </a>
               </li>
               <li>
                 <button
@@ -59,9 +60,20 @@ export const Footer: React.FC<FooterProps> = ({ onNav }) => {
                 </button>
               </li>
               <li>
-                <span className="text-slate-600 cursor-not-allowed">
-                  More QK Labs apps to come
-                </span>
+                <a
+                  href={FEATHERS_PAGE}
+                  className="hover:text-emerald-400 transition-colors cursor-pointer text-left"
+                >
+                  Feathers and Fluff
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`${FEATHERS_PAGE}#pricing`}
+                  className="hover:text-emerald-400 transition-colors cursor-pointer text-left"
+                >
+                  Feathers and Fluff Plans &amp; Pricing
+                </a>
               </li>
             </ul>
           </div>

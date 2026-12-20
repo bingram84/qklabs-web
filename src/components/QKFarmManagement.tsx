@@ -383,9 +383,9 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
             <span className="mx-2">·</span>
             <span>PRODUCTION APPLICATION</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-balance">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-balance">
             QK Farm Management: Your farm, organized.
-          </h2>
+          </h1>
           <p className="mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
             Keep the details of your livestock and farm work in one place. Track individual animals and breeding, record treatments and harvests, plan grazing moves, and review the day ahead from a phone or computer.
           </p>

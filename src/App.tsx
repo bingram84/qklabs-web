@@ -3,54 +3,58 @@ import { ActiveView } from './types';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { QKFarmManagement } from './components/QKFarmManagement';
+import { FeathersAndFluff } from './components/FeathersAndFluff';
 import { DesignPhilosophy } from './components/DesignPhilosophy';
 import { ContactDevTeam } from './components/ContactDevTeam';
 import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { Footer } from './components/Footer';
+import { resolveRoute } from './routes';
 
 export default function App() {
-  const [activeView, setActiveView] = useState<ActiveView>('home');
+  const [activeView, setActiveView] = useState<ActiveView>(() =>
+    resolveRoute(window.location.pathname, window.location.hash).view
+  );
   const [initialContactCategory, setInitialContactCategory] = useState<string | undefined>(undefined);
 
-  // Sync hash routing
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.toLowerCase();
-      if (hash === '#privacy') {
-        setActiveView('privacy');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (hash === '#contact') {
-        setActiveView('contact');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (hash === '#farm-management' || hash === '#flagship') {
-        setActiveView('home');
-        setTimeout(() => {
-          document.getElementById('flagship')?.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-      } else if (hash === '#pricing') {
-        setActiveView('home');
-        setTimeout(() => {
-          document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
+    document.title = activeView === 'farm-management'
+      ? 'QK Farm Management | QK Labs'
+      : activeView === 'feathers-and-fluff'
+        ? 'Feathers and Fluff | QK Labs'
+        : 'QK Labs · The Farm & Feathers and Fluff';
+  }, [activeView]);
+
+  useEffect(() => {
+    let scrollTimer: ReturnType<typeof setTimeout>;
+    const syncRoute = () => {
+      const route = resolveRoute(window.location.pathname, window.location.hash);
+      if (route.redirect) window.history.replaceState(null, '', route.redirect);
+      setActiveView(route.view);
+      clearTimeout(scrollTimer);
+      const section = route.section;
+      if (section) {
+        scrollTimer = setTimeout(() => document.getElementById(section)?.scrollIntoView(), 100);
       } else {
-        setActiveView('home');
+        window.scrollTo({ top: 0 });
       }
     };
 
-    handleHashChange();
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    syncRoute();
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      clearTimeout(scrollTimer);
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+    };
   }, []);
 
   const handleNav = (view: ActiveView, sectionId?: string) => {
-    setActiveView(view);
     if (view === 'privacy') {
       window.location.assign('/privacy');
-    } else if (view === 'contact') {
-      window.location.hash = 'contact';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      window.location.hash = sectionId || '';
+      window.history.pushState(null, '', view === 'contact' ? '/#contact' : sectionId ? `/#${sectionId}` : '/');
+      setActiveView(view);
       if (sectionId) {
         setTimeout(() => {
           document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
@@ -64,7 +68,7 @@ export default function App() {
   const handleContactDev = (category?: string) => {
     setInitialContactCategory(category);
     setActiveView('contact');
-    window.location.hash = 'contact';
+    window.history.pushState(null, '', '/#contact');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -84,13 +88,15 @@ export default function App() {
           <div>
             <ContactDevTeam initialCategory={initialContactCategory} />
           </div>
+        ) : activeView === 'farm-management' ? (
+          <QKFarmManagement onContactDev={handleContactDev} />
+        ) : activeView === 'feathers-and-fluff' ? (
+          <FeathersAndFluff />
         ) : (
           <>
             <Hero
-              onExploreApp={() => handleNav('home', 'flagship')}
               onContactDev={() => handleContactDev('General Inquiry')}
             />
-            <QKFarmManagement onContactDev={handleContactDev} />
             <DesignPhilosophy onContactDev={() => handleContactDev('Design Inquiry')} />
             <ContactDevTeam initialCategory={initialContactCategory} />
           </>

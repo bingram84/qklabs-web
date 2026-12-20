@@ -22,7 +22,7 @@ export const ContactDevTeam: React.FC<ContactDevTeamProps> = ({ initialCategory 
     initialCategory === 'Design Inquiry' ? 'design_inquiry' : initialCategory ? 'general_support' : 'feature_request'
   );
   const [urgency, setUrgency] = useState<ContactUrgency>('normal');
-  const [app, setApp] = useState('QK Farm Management: General');
+  const [app, setApp] = useState('The Farm: General');
   const [message, setMessage] = useState('');
   
   const [submitting, setSubmitting] = useState(false);
@@ -97,8 +97,20 @@ export const ContactDevTeam: React.FC<ContactDevTeamProps> = ({ initialCategory 
             Direct contact with the QK Labs development team.
           </h2>
           <p className="mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
-            No endless tier-1 call centers. When you send a message here, it routes directly to the engineers building <strong className="text-white">QK Farm Management</strong> and designing QK Labs productivity applications.
+            No endless tier-1 call centers. When you send a message here, it routes directly to the team building <strong className="text-white">The Farm</strong>, <strong className="text-white">Feathers and Fluff</strong>, and other QK Labs applications.
           </p>
+          <div className="mt-6 p-4 rounded-xl border border-emerald-500/30 bg-emerald-950/30 text-sm text-slate-300 space-y-2">
+            <h3 className="font-bold text-white">Request account or data deletion</h3>
+            <p>
+              Select The Farm or Feathers and Fluff and choose &ldquo;Account or data deletion request&rdquo; below.
+              Enter the email address used for your account and describe what you want deleted.
+              Do not send passwords or verification codes.
+            </p>
+            <p>
+              Sending this form does not automatically delete your data. We will reply about identity verification,
+              the requested deletion, and any data that must be retained.
+            </p>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -190,20 +202,22 @@ export const ContactDevTeam: React.FC<ContactDevTeamProps> = ({ initialCategory 
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                    <label htmlFor="contact-product" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Product / Scope
                     </label>
                     <select
+                      id="contact-product"
                       value={app}
                       onChange={e => setApp(e.target.value)}
                       className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-slate-800 rounded-lg text-white focus:outline-none focus:border-emerald-500 transition-colors"
                     >
-                      <option value="QK Farm Management: General">QK Farm Management (General)</option>
-                      <option value="QK Farm Management: Livestock">QK Farm Management: Livestock</option>
-                      <option value="QK Farm Management: Grazing Rotations">QK Farm Management: Grazing Rotations</option>
-                      <option value="QK Farm Management: Wool & Crop Harvests">QK Farm Management: Dual Harvests (Crops & Wool)</option>
-                      <option value="QK Farm Management: Google Drive & Exports">QK Farm Management: Google Drive & Exports</option>
-                      <option value="QK Farm Management: Subscription">QK Farm Management: Subscription</option>
+                      <option value="The Farm: General">The Farm (General)</option>
+                      <option value="The Farm: Livestock">The Farm: Livestock</option>
+                      <option value="The Farm: Grazing Rotations">The Farm: Grazing Rotations</option>
+                      <option value="The Farm: Wool & Crop Harvests">The Farm: Dual Harvests (Crops & Wool)</option>
+                      <option value="The Farm: Google Drive & Exports">The Farm: Google Drive & Exports</option>
+                      <option value="The Farm: Subscription">The Farm: Subscription</option>
+                      <option value="Feathers and Fluff">Feathers and Fluff</option>
                       <option value="New App Design Inquiry for QK Labs">New App Design Inquiry for QK Labs</option>
                     </select>
                   </div>
@@ -211,10 +225,11 @@ export const ContactDevTeam: React.FC<ContactDevTeamProps> = ({ initialCategory 
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                    <label htmlFor="contact-category" className="block text-xs font-medium text-slate-300 mb-1.5">
                       Inquiry Category
                     </label>
                     <select
+                      id="contact-category"
                       value={category}
                       onChange={e => setCategory(e.target.value as ContactCategory)}
                       className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-slate-800 rounded-lg text-white focus:outline-none focus:border-emerald-500 transition-colors"
@@ -223,6 +238,7 @@ export const ContactDevTeam: React.FC<ContactDevTeamProps> = ({ initialCategory 
                       <option value="bug_report">Technical Bug Report / Glitch</option>
                       <option value="design_inquiry">New App Design Inquiry / Collaboration</option>
                       <option value="general_support">Operational & Account Support</option>
+                      <option value="deletion_request">Account or data deletion request</option>
                     </select>
                   </div>
 

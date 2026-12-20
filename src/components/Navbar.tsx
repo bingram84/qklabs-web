@@ -1,28 +1,19 @@
 import React, { useState } from 'react';
 import { ActiveView } from '../types';
 import { Menu, X, ArrowRight } from 'lucide-react';
+import { FARM_PAGE, FEATHERS_PAGE } from '../routes';
 
 interface NavbarProps {
   activeView: ActiveView;
-  setActiveView: (view: ActiveView) => void;
+  setActiveView: (view: ActiveView, sectionId?: string) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNav = (view: ActiveView, sectionId?: string) => {
-    setActiveView(view);
+    setActiveView(view, sectionId);
     setMobileMenuOpen(false);
-    if (sectionId) {
-      setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 50);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
   };
 
   return (
@@ -47,21 +38,27 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView }) => 
         </button>
 
         {/* Zone 2: 4-5 Navigation Links (Clean single-line prose, no pills) */}
-        <nav className="hidden xl:flex items-center gap-8 text-sm font-medium text-slate-300 shrink-0">
-          <button
-            onClick={() => handleNav('home', 'flagship')}
+        <nav className="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-300 shrink-0">
+          <a
+            href={FARM_PAGE}
             className={`cursor-pointer whitespace-nowrap shrink-0 transition-colors hover:text-white ${
               activeView === 'farm-management' ? 'text-emerald-400 font-semibold' : ''
             }`}
           >
             QK Farm Management
-          </button>
-          <button
-            onClick={() => handleNav('home', 'pricing')}
+          </a>
+          <a
+            href={FEATHERS_PAGE}
+            className={`cursor-pointer whitespace-nowrap shrink-0 transition-colors hover:text-white ${activeView === 'feathers-and-fluff' ? 'text-emerald-400 font-semibold' : ''}`}
+          >
+            Feathers and Fluff
+          </a>
+          <a
+            href={`${FARM_PAGE}#pricing`}
             className="cursor-pointer whitespace-nowrap shrink-0 transition-colors hover:text-white"
           >
-            Plans & Pricing
-          </button>
+            Farm Plans & Pricing
+          </a>
           <button
             onClick={() => handleNav('home', 'philosophy')}
             className="cursor-pointer whitespace-nowrap shrink-0 transition-colors hover:text-white"
@@ -118,18 +115,24 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView }) => 
           >
             Home Overview
           </button>
-          <button
-            onClick={() => handleNav('home', 'flagship')}
+          <a
+            href={FARM_PAGE}
             className="block w-full text-left py-2 text-sm font-medium text-slate-200 hover:text-emerald-400 cursor-pointer"
           >
             QK Farm Management (Flagship)
-          </button>
-          <button
-            onClick={() => handleNav('home', 'pricing')}
+          </a>
+          <a
+            href={FEATHERS_PAGE}
             className="block w-full text-left py-2 text-sm font-medium text-slate-200 hover:text-emerald-400 cursor-pointer"
           >
-            Plans & Pricing
-          </button>
+            Feathers and Fluff
+          </a>
+          <a
+            href={`${FARM_PAGE}#pricing`}
+            className="block w-full text-left py-2 text-sm font-medium text-slate-200 hover:text-emerald-400 cursor-pointer"
+          >
+            Farm Plans & Pricing
+          </a>
           <button
             onClick={() => handleNav('home', 'philosophy')}
             className="block w-full text-left py-2 text-sm font-medium text-slate-200 hover:text-emerald-400 cursor-pointer"

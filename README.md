@@ -20,6 +20,10 @@ static files, including `public/ads.txt` and `public/app-ads.txt`, are served
 from the same domain.
 The farm application is served from Firebase under `/farm/`; deploy the farm
 repository's Firebase Hosting build before routing traffic to that path.
+Product information pages live at `/products/the-farm` and
+`/products/feathers-and-fluff`; they are distinct from the applications at
+`/farm/` and `/feathers-and-fluff/`. Old homepage product and pricing hashes
+continue to open the corresponding information pages.
 The Worker transparently proxies `/__/auth/*` and `/__/firebase/init.json` to
 Firebase's authentication handler. Configure the matching OAuth redirect URI
 before using `qklabs.us` as an app's Firebase `authDomain`.

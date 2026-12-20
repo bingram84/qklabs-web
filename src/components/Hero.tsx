@@ -1,12 +1,12 @@
 import React from 'react';
-import { ArrowRight, Calendar, Beef, ShieldCheck, Compass } from 'lucide-react';
+import { ArrowRight, Beef, Bird } from 'lucide-react';
+import { FARM_PAGE, FEATHERS_PAGE } from '../routes';
 
 interface HeroProps {
-  onExploreApp: () => void;
   onContactDev: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onExploreApp, onContactDev }) => {
+export const Hero: React.FC<HeroProps> = ({ onContactDev }) => {
   return (
     <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-28 border-b border-slate-800/80">
       {/* Background ambient subtle gradient mesh */}
@@ -30,22 +30,28 @@ export const Hero: React.FC<HeroProps> = ({ onExploreApp, onContactDev }) => {
           </h1>
 
           <p className="text-lg sm:text-xl text-slate-300 mb-10 max-w-3xl leading-relaxed">
-            At <strong className="text-white font-semibold">QK Labs</strong>, we build practical tools for everyday work. Our flagship app, <strong className="text-emerald-400 font-semibold">QK Farm Management</strong>, helps you track livestock, treatments, breeding, pasture moves, and harvests across your signed-in devices.
+            At <strong className="text-white font-semibold">QK Labs</strong>, we build practical tools for everyday work. <strong className="text-emerald-400 font-semibold">QK Farm Management</strong> organizes livestock and farm operations, while <strong className="text-emerald-400 font-semibold">Feathers and Fluff</strong> brings poultry and rabbit records together.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
-            <button
-              onClick={onExploreApp}
+            <a
+              href={FARM_PAGE}
               className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-slate-950 bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 rounded-lg transition-all shadow-lg shadow-emerald-500/15 cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>Explore QK Farm Management</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </a>
             <a
               href="/farm/"
               className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 rounded-lg transition-all whitespace-nowrap"
             >
               Open QK Farm
+            </a>
+            <a
+              href={FEATHERS_PAGE}
+              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 rounded-lg transition-all cursor-pointer"
+            >
+              Explore Feathers and Fluff
             </a>
             <button
               onClick={onContactDev}
@@ -56,43 +62,19 @@ export const Hero: React.FC<HeroProps> = ({ onExploreApp, onContactDev }) => {
           </div>
         </div>
 
-        {/* Studio Pillars & Quantitative Proof Strip (§1.H) */}
-        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-10 border-t border-slate-800/80">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-              <Calendar className="w-4 h-4 text-emerald-400" />
-              <span>DAILY OVERVIEW</span>
-            </div>
-            <div className="text-2xl font-bold font-mono text-white tabular-nums">Your Day, At a Glance</div>
-            <p className="text-xs text-slate-400">Review treatments, upcoming births, grazing, and scheduled tasks.</p>
-          </div>
-
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-              <Beef className="w-4 h-4 text-cyan-400" />
-              <span>LIVESTOCK RECORDS</span>
-            </div>
-            <div className="text-2xl font-bold font-mono text-white tabular-nums">Herd & Lineage</div>
-            <p className="text-xs text-slate-400">Keep animal details, parentage, weights, and health records together.</p>
-          </div>
-
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-              <Compass className="w-4 h-4 text-emerald-400" />
-              <span>GRAZING & DUAL HARVEST</span>
-            </div>
-            <div className="text-2xl font-bold font-mono text-white tabular-nums">Crops + Wool</div>
-            <p className="text-xs text-slate-400">Paddock rest recovery counters alongside crop bushels and fiber clips.</p>
-          </div>
-
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>TRANSPARENT VALUE</span>
-            </div>
-            <div className="text-2xl font-bold font-mono text-emerald-400 tabular-nums">Start Free</div>
-            <p className="text-xs text-slate-400">Up to 20 animals on the free plan; paid plans offer higher limits.</p>
-          </div>
+        <div className="mt-16 grid gap-6 md:grid-cols-2 pt-10 border-t border-slate-800/80">
+          <a href={FARM_PAGE} className="group rounded-xl border border-slate-800 bg-slate-900/60 p-6 hover:border-emerald-500/60 transition-colors">
+            <Beef className="h-6 w-6 text-emerald-400 mb-4" aria-hidden="true" />
+            <h2 className="text-xl font-bold text-white">QK Farm Management</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">Livestock, treatments, grazing, breeding, and harvest records for the whole farm.</p>
+            <span className="mt-4 inline-flex items-center gap-2 text-sm text-emerald-400">Explore The Farm <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
+          </a>
+          <a href={FEATHERS_PAGE} className="group rounded-xl border border-slate-800 bg-slate-900/60 p-6 hover:border-emerald-500/60 transition-colors">
+            <Bird className="h-6 w-6 text-emerald-400 mb-4" aria-hidden="true" />
+            <h2 className="text-xl font-bold text-white">Feathers and Fluff</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">Organize poultry and rabbits, from coops and egg logs to hutches and litters.</p>
+            <span className="mt-4 inline-flex items-center gap-2 text-sm text-emerald-400">Explore Feathers and Fluff <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
+          </a>
         </div>
       </div>
     </section>

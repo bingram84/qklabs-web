@@ -19,6 +19,26 @@ const FIREBASE_HOSTING_ORIGIN = 'https://gen-lang-client-0588394786.web.app';
 const firebaseOrigin = new URL(FIREBASE_HOSTING_ORIGIN);
 const firebaseAuthOrigin = new URL('https://gen-lang-client-0588394786.firebaseapp.com');
 const coopOrigin = new URL('https://qklabs-the-coop-560395790120.web.app');
+const legacyCoopWorker = `
+self.addEventListener('install', (event) => event.waitUntil(self.skipWaiting()));
+self.addEventListener('activate', (event) => event.waitUntil((async () => {
+  await self.clients.claim();
+  await self.registration.unregister();
+})()));
+self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+  if (url.origin === self.location.origin && (url.pathname === '/the-coop' || url.pathname.startsWith('/the-coop/'))) {
+    url.pathname = '/feathers-and-fluff/' + url.pathname.slice('/the-coop'.length).replace(/^\\/+/, '');
+    event.respondWith((async () => {
+      if (event.request.method === 'GET' && event.request.mode !== 'navigate') {
+        const cached = await caches.match(event.request);
+        if (cached) return cached;
+      }
+      return Response.redirect(url.href, 308);
+    })());
+  }
+});
+`;
 
 async function submitContact(request: Request, env: WorkerEnv): Promise<Response> {
   const respond = (error: string, status: number) => Response.json({ error }, { status });
@@ -86,7 +106,7 @@ async function submitContact(request: Request, env: WorkerEnv): Promise<Response
   const message = readField('message', 5000);
   if (!name || !email || organization === null || !category || !urgency || !app || !message ||
       message.length < 10 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-      !['bug_report', 'feature_request', 'design_inquiry', 'general_support'].includes(category) ||
+      !['bug_report', 'feature_request', 'design_inquiry', 'general_support', 'deletion_request'].includes(category) ||
       !['low', 'normal', 'high', 'critical'].includes(urgency)) {
     return respond('Please check your information and try again.', 400);
   }
@@ -99,7 +119,7 @@ async function submitContact(request: Request, env: WorkerEnv): Promise<Response
       from: 'contact@forms.qklabs.us',
       to: 'qklabs@qklabs.us',
       replyTo: email,
-      subject: 'New QK Labs contact form message',
+      subject: category === 'deletion_request' ? 'QK Labs account or data deletion request' : 'New QK Labs contact form message',
       text: `Name: ${name}\nEmail: ${email}\nOrganization: ${organization || 'Not provided'}\nProduct: ${app}\nCategory: ${category}\nUrgency: ${urgency}\n\nMessage:\n${message}`,
     });
     return Response.json({ success: true });
@@ -119,16 +139,32 @@ export default {
       requestUrl.pathname = '/farm/';
       return Response.redirect(requestUrl.toString(), 308);
     }
-    if (requestUrl.pathname === '/the-coop') {
-      requestUrl.pathname = '/the-coop/';
+    if (requestUrl.pathname === '/the-coop/sw.js') {
+      return new Response(legacyCoopWorker, {
+        headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'no-store' },
+      });
+    }
+    if (requestUrl.pathname === '/the-coop' || requestUrl.pathname.startsWith('/the-coop/')) {
+      requestUrl.pathname = '/feathers-and-fluff/' + requestUrl.pathname.slice('/the-coop'.length).replace(/^\/+/, '');
+      return Response.redirect(requestUrl.toString(), 308);
+    }
+    if (requestUrl.pathname === '/feathers-and-fluff') {
+      requestUrl.pathname = '/feathers-and-fluff/';
       return Response.redirect(requestUrl.toString(), 308);
     }
 
-    if (requestUrl.pathname.startsWith('/the-coop/')) {
+    if (requestUrl.pathname.startsWith('/feathers-and-fluff/')) {
       const coopUrl = new URL(request.url);
       coopUrl.protocol = coopOrigin.protocol;
       coopUrl.host = coopOrigin.host;
-      return fetch(new Request(coopUrl, request));
+      const coopRequest = new Request(coopUrl, request);
+      if (requestUrl.pathname === '/feathers-and-fluff/sw.js') {
+        const response = await fetch(new Request(coopRequest, { cache: 'no-store' }));
+        const headers = new Headers(response.headers);
+        headers.set('Cache-Control', 'no-store');
+        return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+      }
+      return fetch(coopRequest);
     }
 
     if (requestUrl.pathname === '/__/auth' || requestUrl.pathname.startsWith('/__/auth/') ||

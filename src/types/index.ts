@@ -1,6 +1,6 @@
-export type ActiveView = 'home' | 'farm-management' | 'privacy' | 'contact';
+export type ActiveView = 'home' | 'farm-management' | 'feathers-and-fluff' | 'privacy' | 'contact';
 
-export type ContactCategory = 'bug_report' | 'feature_request' | 'design_inquiry' | 'general_support';
+export type ContactCategory = 'bug_report' | 'feature_request' | 'design_inquiry' | 'general_support' | 'deletion_request';
 export type ContactUrgency = 'low' | 'normal' | 'high' | 'critical';
 
 export interface FieldPlot {

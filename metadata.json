@@ -1,6 +1,6 @@
 {
   "name": "QK Labs",
-  "description": "QK Labs designs purpose-built productivity software, featuring flagship agricultural operations app QK Farm Management, dev team contact, and comprehensive privacy policy.",
+  "description": "QK Labs builds practical software for farm operations, poultry, and rabbit recordkeeping.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
