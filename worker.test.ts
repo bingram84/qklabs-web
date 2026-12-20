@@ -66,6 +66,7 @@ test('proxies Firebase authentication requests without redirecting the browser',
     assert.equal(await input.text(), 'example');
     return new Response('firebase helper', { status: 201 });
   });
+
   const assets = mock.fn(async () => new Response('website asset'));
   try {
     const response = await worker.fetch(new Request('https://qklabs.us/__/auth/handler?state=example', {
@@ -79,6 +80,27 @@ test('proxies Firebase authentication requests without redirecting the browser',
     assert.equal(assets.mock.calls.length, 0);
 
     await worker.fetch(new Request('https://qklabs.us/__/authentic'), createEnv(assets));
+    assert.equal(assets.mock.calls.length, 1);
+  } finally {
+    firebaseFetch.mock.restore();
+  }
+});
+
+test('routes The Coop to its dedicated hosting site without capturing neighboring paths', async () => {
+  const firebaseFetch = mock.method(globalThis, 'fetch', async (input: RequestInfo | URL) => {
+    assert.ok(input instanceof Request);
+    assert.equal(input.url, 'https://qklabs-the-coop-560395790120.web.app/the-coop/assets/app.js?x=1');
+    return new Response('coop asset');
+  });
+  const assets = mock.fn(async () => new Response('website asset'));
+  try {
+    const redirect = await worker.fetch(new Request('https://qklabs.us/the-coop?x=1'), createEnv(assets));
+    assert.equal(redirect.status, 308);
+    assert.equal(redirect.headers.get('location'), 'https://qklabs.us/the-coop/?x=1');
+    const response = await worker.fetch(new Request('https://qklabs.us/the-coop/assets/app.js?x=1'), createEnv(assets));
+    assert.equal(await response.text(), 'coop asset');
+    await worker.fetch(new Request('https://qklabs.us/the-cooper'), createEnv(assets));
+    assert.equal(firebaseFetch.mock.calls.length, 1);
     assert.equal(assets.mock.calls.length, 1);
   } finally {
     firebaseFetch.mock.restore();

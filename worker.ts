@@ -18,6 +18,7 @@ interface WorkerEnv {
 const FIREBASE_HOSTING_ORIGIN = 'https://gen-lang-client-0588394786.web.app';
 const firebaseOrigin = new URL(FIREBASE_HOSTING_ORIGIN);
 const firebaseAuthOrigin = new URL('https://gen-lang-client-0588394786.firebaseapp.com');
+const coopOrigin = new URL('https://qklabs-the-coop-560395790120.web.app');
 
 async function submitContact(request: Request, env: WorkerEnv): Promise<Response> {
   const respond = (error: string, status: number) => Response.json({ error }, { status });
@@ -117,6 +118,17 @@ export default {
     if (requestUrl.pathname === '/farm') {
       requestUrl.pathname = '/farm/';
       return Response.redirect(requestUrl.toString(), 308);
+    }
+    if (requestUrl.pathname === '/the-coop') {
+      requestUrl.pathname = '/the-coop/';
+      return Response.redirect(requestUrl.toString(), 308);
+    }
+
+    if (requestUrl.pathname.startsWith('/the-coop/')) {
+      const coopUrl = new URL(request.url);
+      coopUrl.protocol = coopOrigin.protocol;
+      coopUrl.host = coopOrigin.host;
+      return fetch(new Request(coopUrl, request));
     }
 
     if (requestUrl.pathname === '/__/auth' || requestUrl.pathname.startsWith('/__/auth/') ||
