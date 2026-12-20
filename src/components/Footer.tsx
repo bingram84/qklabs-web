@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({ onNav }) => {
               <span className="text-base font-bold text-white tracking-tight">QK Labs</span>
             </div>
             <p className="text-slate-400 text-xs leading-relaxed">
-              Productivity app designer creating purpose-built software with offline resilience and total data sovereignty.
+              Practical farm recordkeeping tools for the field and the office.
             </p>
             <div className="text-[11px] font-mono text-emerald-400">
               qklabs.us
@@ -47,7 +47,7 @@ export const Footer: React.FC<FooterProps> = ({ onNav }) => {
                   onClick={() => onNav('home', 'pricing')}
                   className="hover:text-emerald-400 transition-colors cursor-pointer text-left"
                 >
-                  Subscriptions ($9.99, $14.99, $19.99)
+                  Plans & Pricing
                 </button>
               </li>
               <li>
@@ -60,7 +60,7 @@ export const Footer: React.FC<FooterProps> = ({ onNav }) => {
               </li>
               <li>
                 <span className="text-slate-600 cursor-not-allowed">
-                  Upcoming Labs Projects (In Development)
+                  More QK Labs apps to come
                 </span>
               </li>
             </ul>

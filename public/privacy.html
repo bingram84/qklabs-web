@@ -126,10 +126,15 @@
       <ul>
         <li>
           <strong>Account &amp; operational metadata:</strong> Your name, email
-          address, farm name, and billing preferences (e.g., Basic $9.99/mo,
-          Basic+ $14.99/mo, or Premium $19.99/mo subscription records handled
-          securely via encrypted payment gateways; we never store raw credit
-          card numbers).
+          address, farm name, and subscription information for the Free,
+          Basic, Basic + QR, and Pro Unlimited plans. Paid subscriptions are
+          managed through Google Play.
+        </li>
+        <li>
+          <strong>Website contact messages:</strong> When you submit the contact
+          form, we use the details you provide to respond. Cloudflare processes
+          the submission to deliver it to our email inbox, and we use your IP
+          address to limit abuse of the form.
         </li>
         <li>
           <strong>Livestock &amp; pedigree records:</strong> Animal ear-tag
@@ -154,24 +159,19 @@
           acreages, livestock move dates, and forage rest duration counters.
         </li>
         <li>
-          <strong>Voice command audio inputs:</strong> When you activate the
-          Hands-Free Voice Command Assistant, your audio utterance is processed
-          locally or via secure speech-to-text processing strictly to transcribe
-          and parse your command (e.g., &ldquo;log 15 lbs wool for MER-814&rdquo;).
-          Voice recordings are NEVER retained for advertising profiling or
-          commercial model training.
+          <strong>Voice input:</strong> When you use voice features, speech
+          recognition may be provided by your device or browser, and recognized
+          text may be used to process your request.
         </li>
       </ul>
 
       <h2>4. Offline-First Architecture &amp; Local Device Storage</h2>
       <p>
         Farms often operate miles away from reliable cellular connectivity. QK
-        Farm Management is built on an offline-first storage model: all records
-        (animals, medical treatments, wool shearings, grazing rotations, and
-        field notes) are written directly to your device's local database
-        (IndexedDB/SQLite) first. You can create, edit, search, and manage your
-        entire farm offline without an active internet connection. When internet
-        connectivity is detected, changes sync securely via TLS 1.3 encryption.
+        Farm Management stores a local copy of records and can queue supported
+        changes while offline. Some actions, including adding animals under
+        certain plans, require sign-in and an online check. Sign in and allow
+        pending changes to sync before switching devices.
       </p>
 
       <h2>5. Google Workspace Integrations</h2>
@@ -185,8 +185,8 @@
           in your Google Docs account upon your explicit request.
         </li>
         <li>
-          <strong>Google Drive:</strong> Used solely to store encrypted farm
-          backup archives in your private Drive storage.
+          <strong>Google Drive:</strong> Can be used to export and manage
+          farm backup files when you choose to connect your account.
         </li>
         <li>
           <strong>Google Calendar:</strong> Used to schedule pasture move
@@ -216,9 +216,8 @@
       <h2>7. Your Rights: Export, Clear Data &amp; Deletion</h2>
       <ul>
         <li>
-          <strong>1-click CSV export:</strong> You can export your full database
-          of animals, pedigree lineages, medical treatments, grazing moves, and
-          harvest yields to open CSV format at any time.
+          <strong>Backup and export:</strong> You can download a JSON farm
+          backup and separate CSV exports for supported record categories.
         </li>
         <li>
           <strong>Clear data / fresh start:</strong> The application provides a
@@ -229,8 +228,8 @@
           <strong>Account deletion:</strong> You may request the immediate
           deletion of your cloud account and all associated synchronized backups
           by emailing
-          <a href="mailto:qklabs@qklabs.us">qklabs@qklabs.us</a> or using the
-          Dev Contact form. Data is permanently purged within 30 days.
+          <a href="mailto:qklabs@qklabs.us">qklabs@qklabs.us</a>.
+          Data is permanently purged within 30 days.
         </li>
       </ul>
 

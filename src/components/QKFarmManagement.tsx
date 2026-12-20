@@ -285,10 +285,10 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
     }
   ]);
 
-  // Voice simulation with Gemini 3.8 Flash parsing & audio readback
+  // Scripted examples; this preview does not use a microphone or create records.
   const handleSimulateVoice = (phrase: string, parsed: string, readback: string) => {
     setIsListening(true);
-    setVoiceTranscript('Listening in field via "Hey Google"...');
+    setVoiceTranscript('Loading example...');
     setVoiceParsedResult(null);
     setAudioReadbackText(null);
 
@@ -384,10 +384,10 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
             <span>PRODUCTION APPLICATION</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-balance">
-            QK Farm Management: Agricultural precision engineered for the field.
+            QK Farm Management: Your farm, organized.
           </h2>
           <p className="mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
-            The complete management platform for modern livestock producers, shepherds, grain farmers, and multi-enterprise agricultural operations. Built with hands-free voice commands, instant QR ear tag scanning, dual crop & wool harvests, and Google Docs report generation.
+            Keep the details of your livestock and farm work in one place. Track individual animals and breeding, record treatments and harvests, plan grazing moves, and review the day ahead from a phone or computer.
           </p>
         </div>
 
@@ -402,15 +402,15 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                 <span>DAILY OVERVIEW</span>
               </div>
               <h3 className="text-xl font-bold text-white mb-2">
-                4-Pillar Morning Standup Briefing
+                Daily Overview & Calendar
               </h3>
               <p className="text-slate-300 text-sm leading-relaxed mb-4">
-                Wake up to clear, actionable intelligence: Sick bay quarantine statuses with medical withdrawal clocks, birthing countdowns with gestation progress, paddock grazing duration counters, and calendar booster vaccinations.
+                Review sick animals, upcoming births, time in pasture, and scheduled work. Switch to herd and yield analytics for another view of your farm.
               </p>
             </div>
             <div className="text-xs font-mono text-emerald-400 pt-3 border-t border-slate-800 flex items-center gap-2">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Quarantine isolation & withdrawal safety hold</span>
+              <span>Treatment and withdrawal records</span>
             </div>
           </div>
 
@@ -419,17 +419,17 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
             <div>
               <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-3">
                 <Mic className="w-4 h-4" />
-                <span>VOICE-FIRST ERGONOMICS</span>
+                <span>FIELD NOTES</span>
               </div>
               <h3 className="text-xl font-bold text-white mb-2">
-                "Hey Google" & Gemini Voice Assistant
+                Capture Births & Observations
               </h3>
               <p className="text-slate-300 text-sm leading-relaxed mb-4">
-                Working at the chute or in a tractor cab with muddy gloves? Speak natural commands to log wool shearings, record penicillin doses, register newborn calves, or log crop bushel yields without touching a keyboard.
+                Record observations in Field Notes, then use a note to start a new animal record. Supported form fields also offer voice dictation; review entries before saving.
               </p>
             </div>
             <div className="text-xs font-mono text-slate-400 pt-3 border-t border-slate-800">
-              Gemini 3.8 Flash natural language entity parsing & audio readback
+              Field notes, animal intake & form dictation
             </div>
           </div>
 
@@ -441,14 +441,14 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                 <span>LIVESTOCK & PEDIGREES</span>
               </div>
               <h3 className="text-xl font-bold text-white mb-2">
-                QR Tag Deep-Links & 3-Gen Pedigree
+                Animal Records & Pedigrees
               </h3>
               <p className="text-slate-300 text-sm leading-relaxed mb-4">
-                Scan visual or RFID ear tags directly from your camera to pull up the complete animal dossier: birth dates, horn status (Polled/Horned), breed registry IDs, sire/dam lineage, health treatments, and batch tag printing sheets.
+                Keep ear tags, birth dates, registration details, parentage, weights, and treatment history with each animal. Eligible plans can create individual and batch-printable QR tags.
               </p>
             </div>
             <div className="text-xs font-mono text-slate-400 pt-3 border-t border-slate-800">
-              Deep link support via <span className="text-slate-300">?animalTag=TAG</span>
+              QR tags available with Basic + QR and Pro Unlimited
             </div>
           </div>
 
@@ -463,7 +463,7 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                 Rotational Grazing & Rest Clocks
               </h3>
               <p className="text-slate-300 text-sm leading-relaxed mb-4">
-                Plan pasture moves, track paddock rest days, monitor entry and exit stubble heights, and prevent overgrazing across multiple distinct herds and breeding groups with 1-click moves.
+                Organize pastures and livestock groups, record or schedule moves, and review grazing and rest days alongside your own field observations.
               </p>
             </div>
             <div className="text-xs font-mono text-slate-400 pt-3 border-t border-slate-800">
@@ -482,7 +482,7 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                 Crops & Fiber / Wool Shearing
               </h3>
               <p className="text-slate-300 text-sm leading-relaxed mb-4">
-                Log grain bushels, hay bales, and moisture percentages by field plot alongside animal fiber harvests (fleece poundage, staple length, micron grade, natural colors) tied directly to individual ewes.
+                Record crop yields by field and keep wool or fiber harvest details with individual animals.
               </p>
             </div>
             <div className="text-xs font-mono text-slate-400 pt-3 border-t border-slate-800">
@@ -498,14 +498,14 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                 <span>WORKSPACE INTEGRATION</span>
               </div>
               <h3 className="text-xl font-bold text-white mb-2">
-                Google Docs, Drive & Calendar
+                Sync, Backups & Reports
               </h3>
               <p className="text-slate-300 text-sm leading-relaxed mb-4">
-                Export formal printable farm reports directly into Google Docs. Sync automated backups to Google Drive. Schedule livestock vaccine reminders on Google Calendar. Full CSV export anytime.
+                Sign in to sync across devices, export JSON backups or category CSV files, and use the available Google Docs, Drive, and Calendar integrations.
               </p>
             </div>
             <div className="text-xs font-mono text-emerald-400 pt-3 border-t border-slate-800">
-              Subscriptions: $9.99 Basic · $14.99 Basic+ · $19.99 Premium
+              Sign-in and an internet connection are required for cloud features
             </div>
           </div>
 
@@ -519,9 +519,9 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
             <div className="flex items-center gap-3">
               <div className="w-3 h-3 rounded-full bg-emerald-400" />
               <div>
-                <span className="text-sm font-bold text-white">Live Simulator · QK Farm Management</span>
+                <span className="text-sm font-bold text-white">Interactive Examples · QK Farm Management</span>
                 <span className="hidden sm:inline text-xs text-slate-400 ml-2 font-mono">
-                  v2.4 Production Suite
+                  Illustrative preview
                 </span>
               </div>
             </div>
@@ -546,7 +546,7 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                Voice Assistant
+                Voice Examples
               </button>
               <button
                 onClick={() => setActiveTab('livestock')}
@@ -613,6 +613,9 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
 
           {/* Simulator Content Area */}
           <div className="p-6 sm:p-8 min-h-[460px]">
+            <p className="mb-6 rounded-lg border border-amber-500/30 bg-amber-950/20 px-4 py-3 text-xs leading-relaxed text-amber-200">
+              These are scripted examples, not your farm or the live app. Actions here do not save records, use your microphone, print tags, or connect to Google. Always verify treatment and withdrawal information with your veterinarian.
+            </p>
             
             {/* VIEW 1: DAILY BRIEFING (THE 4 PILLARS FROM DAILYOVERVIEW.TSX) */}
             {activeTab === 'daily' && (
@@ -837,9 +840,9 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                   <Mic className="w-8 h-8" />
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold text-white">"Hey Google" & Gemini Voice Command Engine</h4>
+                  <h4 className="text-xl font-bold text-white">Examples of Farm Record Details</h4>
                   <p className="text-xs text-slate-400 mt-1 max-w-lg mx-auto">
-                    Built for muddy boots and heavy gloves at the sorting chute. Powered by Gemini 3.8 Flash natural language parsing with instant audio readback confirmation.
+                    Select an example to see sample information for a farm record. The app offers dictation in supported form fields; this preview does not use speech recognition.
                   </p>
                 </div>
 
@@ -905,8 +908,8 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                 {voiceTranscript && (
                   <div className="p-5 rounded-xl bg-slate-900 border border-emerald-500/40 text-left space-y-3">
                     <div className="flex items-center justify-between text-xs font-mono">
-                      <span className="text-slate-400">SPEECH INPUT:</span>
-                      <span className="text-emerald-400 font-bold">{isListening ? 'PROCESSING VIA GEMINI 3.8 FLASH...' : 'SUCCESSFULLY PARSED'}</span>
+                      <span className="text-slate-400">EXAMPLE:</span>
+                      <span className="text-emerald-400 font-bold">{isListening ? 'LOADING EXAMPLE...' : 'SCRIPTED EXAMPLE'}</span>
                     </div>
                     <div className="text-base font-semibold text-white">{voiceTranscript}</div>
                     
@@ -914,7 +917,7 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                       <div className="pt-3 border-t border-slate-800 text-xs font-mono text-emerald-300 flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                         <div>
-                          <strong className="block text-white mb-0.5">Parsed Entity Record:</strong>
+                          <strong className="block text-white mb-0.5">Example Record:</strong>
                           <span>{voiceParsedResult}</span>
                         </div>
                       </div>
@@ -924,7 +927,7 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                       <div className="pt-2 border-t border-slate-800 text-xs font-mono text-cyan-300 flex items-start gap-2">
                         <Volume2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
                         <div>
-                          <strong className="block text-slate-300 mb-0.5">Spoken Audio Readback Confirmation:</strong>
+                          <strong className="block text-slate-300 mb-0.5">Example Summary (Text Only):</strong>
                           <span className="italic">"{audioReadbackText}"</span>
                         </div>
                       </div>
@@ -1244,18 +1247,18 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                       <span>Batch Print QR Ear Tag Sheets</span>
                     </h4>
                     <p className="text-xs text-slate-400 mt-1">
-                      Included in Basic+ ($14.99) and Premium ($19.99). Formatted for standard 2"×3" visual cattle & sheep tags.
+                      QR tags are available with Basic + QR and Pro Unlimited. The patterns below are examples and cannot be scanned.
                     </p>
                   </div>
 
                   <button
                     onClick={() => {
-                      alert('Simulated Batch Tag Sheet exported: 6 printable tags sent to printer.');
+                      alert('This is an example. Open QK Farm to create and print QR tags.');
                     }}
                     className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg cursor-pointer transition-colors"
                   >
                     <Printer className="w-4 h-4" />
-                    <span>Print Tag Sheet (PDF)</span>
+                    <span>About Printing Tags</span>
                   </button>
                 </div>
 
@@ -1302,13 +1305,13 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                       <span>Google Docs Executive Farm Report Generator</span>
                     </h4>
                     <p className="text-xs text-slate-400 mt-1">
-                      Included in Premium ($19.99). Exports formal USDA veterinary & tax manifests directly into Google Docs.
+                      Example report layout. The app offers Google Docs reports and printable farm reports.
                     </p>
                   </div>
 
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-mono text-emerald-400 px-2 py-1 bg-emerald-950/60 border border-emerald-500/40 rounded">
-                      Google OAuth Connected
+                      Example only
                     </span>
                   </div>
                 </div>
@@ -1317,7 +1320,7 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                 <div className="bg-slate-900 border border-slate-700 rounded-xl p-6 font-mono text-xs text-slate-300 space-y-4 max-w-3xl mx-auto shadow-inner">
                   <div className="border-b border-slate-800 pb-3 flex justify-between items-center text-slate-400 text-[11px]">
                     <span>DOCUMENT: QK_Farm_Annual_Livestock_Audit_2026.gdoc</span>
-                    <span>AUTOMATIC SYNC TO GOOGLE DRIVE</span>
+                    <span>ILLUSTRATIVE REPORT</span>
                   </div>
 
                   <div className="text-center py-2">
@@ -1341,7 +1344,7 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                   <div className="space-y-2 pt-2 border-t border-slate-800">
                     <div className="text-cyan-400 font-bold uppercase">2. Food Safety & Medication Withdrawals</div>
                     <p className="text-[11px] leading-relaxed">
-                      All administered pharmaceuticals strictly adhere to veterinary withdrawal schedules. 1 active animal currently under hold (KAT-112, clears May 22). No contaminated milk or meat products released into distribution.
+                      Example treatment records and withdrawal dates are shown for illustration. Verify actual medication instructions and withdrawal periods independently.
                     </p>
                   </div>
 
@@ -1361,15 +1364,15 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
           <div className="px-6 py-4 bg-slate-900/90 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
             <div className="text-xs text-slate-400 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>Available in Basic ($9.99), Basic+ ($14.99), and Premium ($19.99) tiers with offline storage.</span>
+              <span>Explore the real app with your own records or the included example data.</span>
             </div>
-            <button
-              onClick={() => onContactDev('QK Farm Management: Subscription Inquiry')}
+            <a
+              href="/farm/"
               className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-950 bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 rounded-lg cursor-pointer transition-all whitespace-nowrap"
             >
-              <span>Choose a Subscription</span>
+              <span>Open QK Farm</span>
               <ExternalLink className="w-3.5 h-3.5" />
-            </button>
+            </a>
           </div>
 
         </div>
@@ -1386,11 +1389,44 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
               Predictable, honest plans built for real farm operations.
             </h3>
             <p className="mt-3 text-sm text-slate-300 leading-relaxed">
-              Direct from our Google Play release. No hidden enterprise quote walls or sales calls required. Select the plan that fits your acreage and management style, with complete data export freedom at all times.
+              Start with the free plan or choose a paid plan for a larger herd and QR features. Paid subscriptions are purchased and managed through Google Play in the Android app; verified access follows your signed-in account across devices. Prices shown are in USD and may vary by region.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+
+            <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-colors">
+              <div>
+                <div className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">Get Started</div>
+                <h4 className="text-xl font-bold text-white mb-2">Free</h4>
+                <div className="flex items-baseline gap-1 mb-4">
+                  <span className="text-3xl sm:text-4xl font-extrabold font-mono text-white tabular-nums">$0</span>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed mb-6">
+                  Get started with your farm records and up to 20 animals.
+                </p>
+                <div className="space-y-3 text-xs text-slate-300 pt-6 border-t border-slate-800">
+                  <div className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>Livestock, medical, breeding, grazing, and harvest records</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>Google account sync and export options</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>Sign-in and an online check are required to add animals</span>
+                  </div>
+                  <p className="text-slate-400">QR tag features require Basic + QR or Pro Unlimited. Free accounts may see ads.</p>
+                </div>
+              </div>
+              <div className="pt-8">
+                <a href="/farm/" className="block w-full py-2.5 px-4 text-xs font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white rounded-lg transition-colors text-center">
+                  Open QK Farm
+                </a>
+              </div>
+            </div>
             
             {/* TIER 1: BASIC ($9.99/mo) */}
             <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-colors">
@@ -1408,7 +1444,7 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                 <div className="space-y-3 text-xs text-slate-300 pt-6 border-t border-slate-800">
                   <div className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span><strong>Up to 100 Animals:</strong> cattle, sheep, goats, swine, and poultry</span>
+                    <span><strong>Up to 100 animals:</strong> cattle, sheep, goats, pigs, and horses</span>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
@@ -1424,40 +1460,40 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>Field crop harvest ledgers (bushels, bales, moisture %)</span>
+                    <span>Crop and animal-fiber harvest records</span>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>100% Offline-first local storage & 1-click CSV backup</span>
+                    <span>Local records, account sync, and backup exports</span>
                   </div>
                 </div>
               </div>
 
               <div className="pt-8">
-                <button
-                  onClick={() => onContactDev('QK Farm Management: Basic ($9.99/mo) Subscription')}
-                  className="w-full py-2.5 px-4 text-xs font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white rounded-lg transition-colors cursor-pointer text-center"
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.qkfarm.managment"
+                  className="block w-full py-2.5 px-4 text-xs font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white rounded-lg transition-colors text-center"
                 >
-                  Select Basic ($9.99/mo)
-                </button>
+                  View on Google Play
+                </a>
               </div>
             </div>
 
             {/* TIER 2: BASIC+ ($14.99/mo) */}
             <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-emerald-500/60 shadow-xl shadow-emerald-500/5 flex flex-col justify-between relative">
               <div className="absolute -top-3 right-6 px-3 py-0.5 bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 text-[10px] font-bold font-mono rounded-full uppercase tracking-wider">
-                Most Popular
+                QR Tags
               </div>
 
               <div>
                 <div className="text-xs font-mono text-emerald-400 uppercase tracking-wider mb-2">Advanced Field Workflow</div>
-                <h4 className="text-xl font-bold text-white mb-2">Basic+</h4>
+                <h4 className="text-xl font-bold text-white mb-2">Basic + QR</h4>
                 <div className="flex items-baseline gap-1 mb-4">
                   <span className="text-3xl sm:text-4xl font-extrabold font-mono text-emerald-400 tabular-nums">$14.99</span>
                   <span className="text-xs font-mono text-slate-400">/ month</span>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed mb-6">
-                  For active working producers needing hands-free chute entry, batch QR ear tag sheets, and fiber shearing.
+                  For farms that need up to 100 animals and printable QR tags.
                 </p>
 
                 <div className="space-y-3 text-xs text-slate-200 pt-6 border-t border-slate-800">
@@ -1467,42 +1503,34 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span><strong>Printable & Scannable QR Ear Tags:</strong> camera deep links & batch print sheets</span>
+                    <span><strong>Printable QR tags:</strong> individual tags and batch print sheets</span>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span><strong>Hands-Free Field Voice Assistant:</strong> Gemini 3.8 Flash natural parsing with audio readback</span>
+                    <span>QR links to animal records</span>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span><strong>Dual Animal Fiber Engine:</strong> fleece weights, staple length, and micron grades</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span><strong>Rotational Grazing:</strong> pasture paddock moves, rest-day counters, and forage health</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span><strong>Field Birth Notes Migration:</strong> 1-click conversion from field notes to registered animals</span>
+                    <span>Livestock, grazing, medical, and harvest records</span>
                   </div>
                 </div>
               </div>
 
               <div className="pt-8">
-                <button
-                  onClick={() => onContactDev('QK Farm Management: Basic+ ($14.99/mo) Subscription')}
-                  className="w-full py-2.5 px-4 text-xs font-semibold text-slate-950 bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 rounded-lg transition-all shadow-md shadow-emerald-500/15 cursor-pointer text-center"
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.qkfarm.managment"
+                  className="block w-full py-2.5 px-4 text-xs font-semibold text-slate-950 bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 rounded-lg transition-all shadow-md shadow-emerald-500/15 text-center"
                 >
-                  Select Basic+ ($14.99/mo)
-                </button>
+                  View on Google Play
+                </a>
               </div>
             </div>
 
             {/* TIER 3: PREMIUM ($19.99/mo or $199.99/yr) */}
             <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-colors">
               <div>
-                <div className="text-xs font-mono text-cyan-400 uppercase tracking-wider mb-2">Full Enterprise Suite</div>
-                <h4 className="text-xl font-bold text-white mb-2">Premium / Pro Unlimited</h4>
+                <div className="text-xs font-mono text-cyan-400 uppercase tracking-wider mb-2">Larger Operations</div>
+                <h4 className="text-xl font-bold text-white mb-2">Pro Unlimited</h4>
                 <div className="flex items-baseline gap-1 mb-4">
                   <span className="text-3xl sm:text-4xl font-extrabold font-mono text-white tabular-nums">$19.99</span>
                   <span className="text-xs font-mono text-slate-400">/ month</span>
@@ -1515,7 +1543,7 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                 <div className="space-y-3 text-xs text-slate-300 pt-6 border-t border-slate-800">
                   <div className="flex items-start gap-2.5 font-medium text-cyan-300">
                     <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                    <span>Everything in Basic+, plus:</span>
+                    <span>Everything in Basic + QR, plus:</span>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
@@ -1523,30 +1551,22 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                    <span><strong>Google Docs Report Generator:</strong> export formal printable herd dossiers & USDA compliance</span>
+                    <span><strong>Shared farms:</strong> invite up to 10 helpers or pending invitations</span>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                    <span><strong>Google Drive & Calendar:</strong> automated cloud backups and rotation date reminders</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                    <span><strong>Multi-User Team Synchronization:</strong> shared access across ranch hands and managers</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                    <span><strong>Priority Dev Support:</strong> expedited ticket routing with direct engineering desk access</span>
+                    <span>Helpers can view, add, and edit records; the owner manages deletions and membership</span>
                   </div>
                 </div>
               </div>
 
               <div className="pt-8">
-                <button
-                  onClick={() => onContactDev('QK Farm Management: Premium ($19.99/mo) Subscription')}
-                  className="w-full py-2.5 px-4 text-xs font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white rounded-lg transition-colors cursor-pointer text-center"
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.qkfarm.managment"
+                  className="block w-full py-2.5 px-4 text-xs font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white rounded-lg transition-colors text-center"
                 >
-                  Select Premium ($19.99/mo)
-                </button>
+                  View on Google Play
+                </a>
               </div>
             </div>
 
@@ -1555,8 +1575,8 @@ export const QKFarmManagement: React.FC<QKFarmManagementProps> = ({ onContactDev
           {/* Value Guarantee Callout */}
           <div className="mt-12 p-6 rounded-xl bg-slate-900/40 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <div>
-              <strong className="text-white block mb-0.5">Need customized setup or multi-farm cooperative licensing?</strong>
-              Our development team assists with legacy spreadsheet migrations, RFID hardware pairing, and custom Google Workspace templates.
+              <strong className="text-white block mb-0.5">Questions about QK Farm Management?</strong>
+              Contact QK Labs for help or to suggest a feature.
             </div>
             <button
               onClick={() => onContactDev('Custom Farm Setup / Cooperative Inquiry')}

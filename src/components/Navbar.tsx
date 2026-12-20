@@ -47,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView }) => 
         </button>
 
         {/* Zone 2: 4-5 Navigation Links (Clean single-line prose, no pills) */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300 shrink-0">
+        <nav className="hidden xl:flex items-center gap-8 text-sm font-medium text-slate-300 shrink-0">
           <button
             onClick={() => handleNav('home', 'flagship')}
             className={`cursor-pointer whitespace-nowrap shrink-0 transition-colors hover:text-white ${
@@ -60,7 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView }) => 
             onClick={() => handleNav('home', 'pricing')}
             className="cursor-pointer whitespace-nowrap shrink-0 transition-colors hover:text-white"
           >
-            Subscriptions ($9.99+)
+            Plans & Pricing
           </button>
           <button
             onClick={() => handleNav('home', 'philosophy')}
@@ -87,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView }) => 
         </nav>
 
         {/* Zone 3: 1 Primary Action */}
-        <div className="hidden md:flex items-center shrink-0">
+        <div className="hidden xl:flex items-center shrink-0">
           <button
             onClick={() => handleNav('contact')}
             className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-950 bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 rounded-lg transition-all shadow-md shadow-emerald-500/10 cursor-pointer whitespace-nowrap shrink-0"
@@ -98,7 +98,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView }) => 
         </div>
 
         {/* Mobile Hamburger toggle */}
-        <div className="flex md:hidden items-center">
+        <div className="flex xl:hidden items-center">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 text-slate-400 hover:text-white focus:outline-none cursor-pointer"
@@ -111,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView }) => 
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-slate-800 bg-[#0B0F17] px-4 pt-3 pb-6 space-y-3">
+        <div className="xl:hidden border-b border-slate-800 bg-[#0B0F17] px-4 pt-3 pb-6 space-y-3">
           <button
             onClick={() => handleNav('home')}
             className="block w-full text-left py-2 text-sm font-medium text-slate-200 hover:text-emerald-400 cursor-pointer"
@@ -128,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView }) => 
             onClick={() => handleNav('home', 'pricing')}
             className="block w-full text-left py-2 text-sm font-medium text-slate-200 hover:text-emerald-400 cursor-pointer"
           >
-            Subscriptions ($9.99, $14.99, $19.99)
+            Plans & Pricing
           </button>
           <button
             onClick={() => handleNav('home', 'philosophy')}

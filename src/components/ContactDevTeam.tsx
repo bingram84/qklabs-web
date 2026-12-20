@@ -1,17 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   Mail,
   Send,
   CheckCircle2,
   AlertTriangle,
   Clock,
-  Copy,
-  Check,
   Terminal,
-  ExternalLink,
-  MessageSquare
+  ExternalLink
 } from 'lucide-react';
-import { ContactTicket } from '../types';
+import { ContactCategory, ContactUrgency } from '../types';
 
 interface ContactDevTeamProps {
   initialCategory?: string;
@@ -21,32 +18,18 @@ export const ContactDevTeam: React.FC<ContactDevTeamProps> = ({ initialCategory 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [organization, setOrganization] = useState('');
-  const [category, setCategory] = useState<ContactTicket['category']>(
-    (initialCategory as ContactTicket['category']) || 'feature_request'
+  const [category, setCategory] = useState<ContactCategory>(
+    initialCategory === 'Design Inquiry' ? 'design_inquiry' : initialCategory ? 'general_support' : 'feature_request'
   );
-  const [urgency, setUrgency] = useState<ContactTicket['urgency']>('normal');
-  const [app, setApp] = useState('QK Farm Management');
+  const [urgency, setUrgency] = useState<ContactUrgency>('normal');
+  const [app, setApp] = useState('QK Farm Management: General');
   const [message, setMessage] = useState('');
   
   const [submitting, setSubmitting] = useState(false);
-  const [submittedTicket, setSubmittedTicket] = useState<ContactTicket | null>(null);
+  const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
-  
-  const [recentTickets, setRecentTickets] = useState<ContactTicket[]>([]);
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('qklabs_contact_tickets');
-      if (saved) {
-        setRecentTickets(JSON.parse(saved));
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
 
@@ -66,44 +49,35 @@ export const ContactDevTeam: React.FC<ContactDevTeamProps> = ({ initialCategory 
 
     setSubmitting(true);
 
-    setTimeout(() => {
-      const ticketId = `QK-DEV-${Math.floor(1000 + Math.random() * 9000)}`;
-      const newTicket: ContactTicket = {
-        id: ticketId,
-        name: name.trim(),
-        email: email.trim(),
-        category,
-        urgency,
-        app,
-        message: message.trim(),
-        createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', month: 'short', day: 'numeric' }),
-        status: 'received'
-      };
-
-      const updated = [newTicket, ...recentTickets];
-      setRecentTickets(updated);
-      try {
-        localStorage.setItem('qklabs_contact_tickets', JSON.stringify(updated));
-      } catch {
-        // ignore
+    try {
+      const response = await fetch('/contact-submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, organization, category, urgency, app, message }),
+      });
+      if (!response.ok) {
+        setErrorMsg(response.status === 429
+          ? 'Too many requests. Please wait a moment and try again.'
+          : 'Unable to send your message. Please try again or use the direct email link below.');
+        return;
       }
-
-      setSubmittedTicket(newTicket);
+      const result: { success?: boolean } = await response.json();
+      if (result.success !== true) {
+        setErrorMsg('Unable to confirm your message was sent. Please use the direct email link below.');
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setErrorMsg('Unable to send your message. Please check your connection or use the direct email link below.');
+    } finally {
       setSubmitting(false);
-      setMessage('');
-    }, 600);
-  };
-
-  const copyTicketId = (id: string) => {
-    navigator.clipboard.writeText(id);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   const getMailtoLink = () => {
     const subject = encodeURIComponent(`[QK Labs Dev Inquiry] ${category.toUpperCase()} - ${app}`);
     const body = encodeURIComponent(
-      `Name: ${name || 'N/A'}\nEmail: ${email || 'N/A'}\nApp: ${app}\nCategory: ${category}\nUrgency: ${urgency}\n\nMessage:\n${message}`
+      `Name: ${name || 'N/A'}\nEmail: ${email || 'N/A'}\nOrganization: ${organization || 'N/A'}\nApp: ${app}\nCategory: ${category}\nUrgency: ${urgency}\n\nMessage:\n${message}`
     );
     return `mailto:qklabs@qklabs.us?subject=${subject}&body=${body}`;
   };
@@ -131,41 +105,27 @@ export const ContactDevTeam: React.FC<ContactDevTeamProps> = ({ initialCategory 
           
           {/* Main Form (col 7) */}
           <div className="lg:col-span-7 bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
-            {submittedTicket ? (
+            {submitted ? (
               <div className="space-y-6">
                 <div className="p-6 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-left">
                   <div className="flex items-center gap-3 mb-3">
                     <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0" />
-                    <h3 className="text-lg font-bold text-white">Inquiry Received by Dev Team</h3>
+                    <h3 className="text-lg font-bold text-white">Message Submitted</h3>
                   </div>
                   <p className="text-sm text-slate-300 mb-4 leading-relaxed">
-                    Thank you, <strong className="text-white">{submittedTicket.name}</strong>. Your ticket has been logged directly into our engineering backlog. A development team member will respond to <strong className="text-emerald-300">{submittedTicket.email}</strong>.
+                    Thank you, <strong className="text-white">{name}</strong>. Your message was accepted by our email provider for delivery to the QK Labs team.
                   </p>
-                  
-                  <div className="p-3 bg-slate-950/80 rounded-lg border border-slate-800 flex items-center justify-between text-xs font-mono">
-                    <div className="text-slate-400">
-                      <span>TICKET REFERENCE: </span>
-                      <span className="text-emerald-400 font-bold">{submittedTicket.id}</span>
-                    </div>
-                    <button
-                      onClick={() => copyTicketId(submittedTicket.id)}
-                      className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white px-2 py-1 bg-slate-800 rounded cursor-pointer transition-colors"
-                    >
-                      {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                      <span>{copied ? 'Copied' : 'Copy ID'}</span>
-                    </button>
-                  </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
                   <button
-                    onClick={() => setSubmittedTicket(null)}
+                    onClick={() => { setSubmitted(false); setMessage(''); }}
                     className="px-4 py-2 text-xs font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors cursor-pointer"
                   >
                     Send Another Message
                   </button>
                   <a
-                    href="mailto:dev@qklabs.us"
+                    href="mailto:qklabs@qklabs.us"
                     className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors"
                   >
                     <Mail className="w-3.5 h-3.5" />
@@ -190,6 +150,7 @@ export const ContactDevTeam: React.FC<ContactDevTeamProps> = ({ initialCategory 
                     <input
                       type="text"
                       required
+                      maxLength={100}
                       value={name}
                       onChange={e => setName(e.target.value)}
                       placeholder="e.g. John Miller"
@@ -204,6 +165,7 @@ export const ContactDevTeam: React.FC<ContactDevTeamProps> = ({ initialCategory 
                     <input
                       type="email"
                       required
+                      maxLength={254}
                       value={email}
                       onChange={e => setEmail(e.target.value)}
                       placeholder="e.g. jmiller@farms.com"
@@ -219,6 +181,7 @@ export const ContactDevTeam: React.FC<ContactDevTeamProps> = ({ initialCategory 
                     </label>
                     <input
                       type="text"
+                      maxLength={150}
                       value={organization}
                       onChange={e => setOrganization(e.target.value)}
                       placeholder="e.g. Prairie Ridge Farms LLC"
@@ -236,12 +199,11 @@ export const ContactDevTeam: React.FC<ContactDevTeamProps> = ({ initialCategory 
                       className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-slate-800 rounded-lg text-white focus:outline-none focus:border-emerald-500 transition-colors"
                     >
                       <option value="QK Farm Management: General">QK Farm Management (General)</option>
-                      <option value="QK Farm Management: Voice Commands">QK Farm Management: Voice Commands</option>
-                      <option value="QK Farm Management: Livestock & QR Tags">QK Farm Management: Livestock & QR Tags</option>
+                      <option value="QK Farm Management: Livestock">QK Farm Management: Livestock</option>
                       <option value="QK Farm Management: Grazing Rotations">QK Farm Management: Grazing Rotations</option>
                       <option value="QK Farm Management: Wool & Crop Harvests">QK Farm Management: Dual Harvests (Crops & Wool)</option>
-                      <option value="QK Farm Management: Google Workspace">QK Farm Management: Google Docs & Drive Integration</option>
-                      <option value="QK Farm Management: $5/Mo Pro Subscription">QK Farm Management: Pro Subscription ($5/mo)</option>
+                      <option value="QK Farm Management: Google Drive & Exports">QK Farm Management: Google Drive & Exports</option>
+                      <option value="QK Farm Management: Subscription">QK Farm Management: Subscription</option>
                       <option value="New App Design Inquiry for QK Labs">New App Design Inquiry for QK Labs</option>
                     </select>
                   </div>
@@ -254,7 +216,7 @@ export const ContactDevTeam: React.FC<ContactDevTeamProps> = ({ initialCategory 
                     </label>
                     <select
                       value={category}
-                      onChange={e => setCategory(e.target.value as ContactTicket['category'])}
+                      onChange={e => setCategory(e.target.value as ContactCategory)}
                       className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-slate-800 rounded-lg text-white focus:outline-none focus:border-emerald-500 transition-colors"
                     >
                       <option value="feature_request">Feature Request / Enhancement Idea</option>
@@ -270,7 +232,7 @@ export const ContactDevTeam: React.FC<ContactDevTeamProps> = ({ initialCategory 
                     </label>
                     <select
                       value={urgency}
-                      onChange={e => setUrgency(e.target.value as ContactTicket['urgency'])}
+                      onChange={e => setUrgency(e.target.value as ContactUrgency)}
                       className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-slate-800 rounded-lg text-white focus:outline-none focus:border-emerald-500 transition-colors"
                     >
                       <option value="normal">Normal (Routine feedback)</option>
@@ -290,6 +252,8 @@ export const ContactDevTeam: React.FC<ContactDevTeamProps> = ({ initialCategory 
                   </div>
                   <textarea
                     required
+                    minLength={10}
+                    maxLength={5000}
                     rows={4}
                     value={message}
                     onChange={e => setMessage(e.target.value)}
@@ -350,44 +314,6 @@ export const ContactDevTeam: React.FC<ContactDevTeamProps> = ({ initialCategory 
                 <span>Response SLA: Within 24 business hours (urgent field alerts expedited).</span>
               </div>
             </div>
-
-            {/* Submission History in Session */}
-            {recentTickets.length > 0 && (
-              <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800">
-                <div className="flex items-center justify-between mb-3">
-                  <h4 className="text-xs font-mono text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <MessageSquare className="w-3.5 h-3.5 text-cyan-400" />
-                    <span>Your Recent Inquiries ({recentTickets.length})</span>
-                  </h4>
-                  <button
-                    onClick={() => {
-                      localStorage.removeItem('qklabs_contact_tickets');
-                      setRecentTickets([]);
-                    }}
-                    className="text-[10px] text-slate-500 hover:text-slate-300 cursor-pointer"
-                  >
-                    Clear history
-                  </button>
-                </div>
-
-                <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
-                  {recentTickets.map(t => (
-                    <div key={t.id} className="p-3 rounded-lg bg-slate-950 border border-slate-800/80 text-xs">
-                      <div className="flex items-center justify-between text-slate-400 mb-1 font-mono text-[11px]">
-                        <span className="text-emerald-400 font-semibold">{t.id}</span>
-                        <span>{t.createdAt}</span>
-                      </div>
-                      <div className="text-white font-medium truncate">{t.message}</div>
-                      <div className="flex items-center gap-2 mt-1.5 text-[10px] font-mono text-slate-500">
-                        <span>{t.category}</span>
-                        <span>·</span>
-                        <span className="text-emerald-400">Received</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
 
           </div>
 

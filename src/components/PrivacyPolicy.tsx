@@ -35,7 +35,10 @@ Our non-negotiable data pledge:
       content: `In operating QK Farm Management and qklabs.us, we handle the following categories of data:
 
 A. Account & Operational Metadata:
-Your name, email address, farm name, and billing preferences (e.g., Basic $9.99/mo, Basic+ $14.99/mo, or Premium $19.99/mo subscription records handled securely via encrypted payment gateways; we never store raw credit card numbers).
+Your name, email address, farm name, and subscription information for the Free, Basic, Basic + QR, and Pro Unlimited plans. Paid subscriptions are managed through Google Play.
+
+Website Contact Messages:
+When you submit the contact form, we use the details you provide to respond. Cloudflare processes the submission to deliver it to our email inbox, and we use your IP address to limit abuse of the form.
 
 B. Livestock & Pedigree Dossiers (User-Entered):
 Animal ear-tag numbers (visual tags and RFID/EID), animal names, breeds, birth dates, dam (mother) and sire (father) pedigree relationships, progeny offspring records, weights over time, and pasture assignments.
@@ -49,17 +52,13 @@ Field crop yields (bushel counts, acreage, grain types, storage bins) alongside 
 E. Rotational Grazing Schedules:
 Pasture names, paddock acreages, livestock move dates, and forage rest duration counters.
 
-F. Voice Command Audio Inputs:
-When you activate the Hands-Free Voice Command Assistant, your audio utterance is processed locally or via secure speech-to-text processing strictly to transcribe and parse your command (e.g. "log 15 lbs wool for MER-814"). Voice recordings are NEVER retained for advertising profiling or commercial model training.`
+F. Voice Input:
+When you use voice features, speech recognition may be provided by your device or browser, and recognized text may be used to process your request.`
     },
     {
       id: 'offline-architecture',
-      title: '4. Offline-First Architecture & Local Device Encryption',
-      content: `Farms often operate miles away from reliable cellular connectivity. QK Farm Management is built on an offline-first storage model:
-
-• All records (animals, medical treatments, wool shearings, grazing rotations, field notes) are written directly to your device's local database (IndexedDB/SQLite) first.
-• You can create, edit, search, and manage your entire farm offline without an active internet connection.
-• When internet connectivity is detected, changes sync securely via TLS 1.3 encryption.`
+      title: '4. Offline Access & Local Device Storage',
+      content: `QK Farm Management stores a local copy of records and can queue supported changes while offline. Some actions, including adding animals under certain plans, require sign-in and an online check. Sign in and allow pending changes to sync before switching devices.`
     },
     {
       id: 'google-workspace',
@@ -67,7 +66,7 @@ When you activate the Hands-Free Voice Command Assistant, your audio utterance i
       content: `QK Farm Management provides optional integrations with Google Workspace to enhance your operational productivity:
 
 • Google Docs: Used to generate formatted, printable herd rosters, veterinary treatment logs, and animal dossiers directly in your Google Docs account upon your explicit request.
-• Google Drive: Used solely to store encrypted farm backup archives in your private Drive storage.
+• Google Drive: Can be used to export and manage farm backup files when you choose to connect your account.
 • Google Calendar: Used to schedule pasture move dates, vaccine boosters, and medical withdrawal expirations.
 
 We access Google Workspace APIs strictly under user-granted OAuth permissions with client-side token authorization. QK Labs never reads, alters, or stores unrelated files from your Google Drive or Google Docs.`
@@ -86,9 +85,9 @@ We access Google Workspace APIs strictly under user-granted OAuth permissions wi
       title: '7. Your Rights: 1-Click Export, Clear Data & Permanent Erasure',
       content: `We reject vendor lock-in:
 
-• 1-Click CSV Export: You can export your full database of animals, pedigree lineages, medical treatments, grazing moves, and harvest yields to open CSV format at any time.
+• Backup and Export: You can download a JSON farm backup and separate CSV exports for supported record categories.
 • Clear Data / Fresh Start: The application provides a built-in "Clear Data" feature allowing you to wipe local demo records or reset your database on demand.
-• Account Deletion: You may request the immediate deletion of your cloud account and all associated synchronized backups by emailing qklabs@qklabs.us or using the Dev Contact form. Data is permanently purged within 30 days.`
+• Account Deletion: You may request the immediate deletion of your cloud account and all associated synchronized backups by emailing qklabs@qklabs.us. Data is permanently purged within 30 days.`
     },
     {
       id: 'children',
@@ -168,7 +167,7 @@ Official Contact: qklabs@qklabs.us`
             <span>Our Core Farm Data Guarantee</span>
           </h3>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Your pedigree bloodlines, ear tags, veterinary withdrawal logs, wool clip yields, and pasture rotations belong entirely to you. QK Labs never monetizes farm records, never mines data for commodities speculation, and ensures 100% offline data availability and 1-click CSV export.
+            Your farm records include pedigree information, veterinary logs, harvests, and pasture rotations. The app provides local access, account sync, and backup and export options.
           </p>
         </div>
 

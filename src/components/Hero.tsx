@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Mic, QrCode, ShieldCheck, Compass } from 'lucide-react';
+import { ArrowRight, Calendar, Beef, ShieldCheck, Compass } from 'lucide-react';
 
 interface HeroProps {
   onExploreApp: () => void;
@@ -26,11 +26,11 @@ export const Hero: React.FC<HeroProps> = ({ onExploreApp, onContactDev }) => {
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-[1.1] text-balance">
-            Precision software engineered for high-stakes productivity.
+            Practical software for work that matters.
           </h1>
 
           <p className="text-lg sm:text-xl text-slate-300 mb-10 max-w-3xl leading-relaxed">
-            At <strong className="text-white font-semibold">QK Labs</strong>, we design productivity tools that thrive where conventional software breaks down. Our flagship application, <strong className="text-emerald-400 font-semibold">QK Farm Management</strong>, equips producers with hands-free voice commands, instant QR ear tag dossiers, rotational grazing schedules, and dual crop & wool harvest ledgers.
+            At <strong className="text-white font-semibold">QK Labs</strong>, we build practical tools for everyday work. Our flagship app, <strong className="text-emerald-400 font-semibold">QK Farm Management</strong>, helps you track livestock, treatments, breeding, pasture moves, and harvests across your signed-in devices.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
@@ -41,6 +41,12 @@ export const Hero: React.FC<HeroProps> = ({ onExploreApp, onContactDev }) => {
               <span>Explore QK Farm Management</span>
               <ArrowRight className="w-4 h-4" />
             </button>
+            <a
+              href="/farm/"
+              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 rounded-lg transition-all whitespace-nowrap"
+            >
+              Open QK Farm
+            </a>
             <button
               onClick={onContactDev}
               className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-600 rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0"
@@ -54,20 +60,20 @@ export const Hero: React.FC<HeroProps> = ({ onExploreApp, onContactDev }) => {
         <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-10 border-t border-slate-800/80">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-              <Mic className="w-4 h-4 text-emerald-400" />
-              <span>HANDS-FREE FIELD INPUT</span>
+              <Calendar className="w-4 h-4 text-emerald-400" />
+              <span>DAILY OVERVIEW</span>
             </div>
-            <div className="text-2xl font-bold font-mono text-white tabular-nums">Voice-to-Record</div>
-            <p className="text-xs text-slate-400">Log wool shearings, ear tags, and penicillin doses with dirty gloves.</p>
+            <div className="text-2xl font-bold font-mono text-white tabular-nums">Your Day, At a Glance</div>
+            <p className="text-xs text-slate-400">Review treatments, upcoming births, grazing, and scheduled tasks.</p>
           </div>
 
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-              <QrCode className="w-4 h-4 text-cyan-400" />
-              <span>PEDIGREE DOSSIERS</span>
+              <Beef className="w-4 h-4 text-cyan-400" />
+              <span>LIVESTOCK RECORDS</span>
             </div>
-            <div className="text-2xl font-bold font-mono text-white tabular-nums">QR Tag Deep-Links</div>
-            <p className="text-xs text-slate-400">Instant chute lookup for dam/sire lineage, weight logs, and withdrawal alerts.</p>
+            <div className="text-2xl font-bold font-mono text-white tabular-nums">Herd & Lineage</div>
+            <p className="text-xs text-slate-400">Keep animal details, parentage, weights, and health records together.</p>
           </div>
 
           <div className="space-y-1">
@@ -84,8 +90,8 @@ export const Hero: React.FC<HeroProps> = ({ onExploreApp, onContactDev }) => {
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
               <span>TRANSPARENT VALUE</span>
             </div>
-            <div className="text-2xl font-bold font-mono text-emerald-400 tabular-nums">From $9.99/mo</div>
-            <p className="text-xs text-slate-400">Basic ($9.99), Basic+ ($14.99), and Premium ($19.99) plans.</p>
+            <div className="text-2xl font-bold font-mono text-emerald-400 tabular-nums">Start Free</div>
+            <p className="text-xs text-slate-400">Up to 20 animals on the free plan; paid plans offer higher limits.</p>
           </div>
         </div>
       </div>

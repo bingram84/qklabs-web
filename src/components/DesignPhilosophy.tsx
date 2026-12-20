@@ -9,31 +9,31 @@ export const DesignPhilosophy: React.FC<DesignPhilosophyProps> = ({ onContactDev
   const principles = [
     {
       number: '01',
-      title: 'Hands-Free Voice Entry for Dirty Gloves',
-      subtitle: 'The field is not an air-conditioned office',
+      title: 'Useful Records in the Field',
+      subtitle: 'Capture details while they are fresh',
       description:
-        'When you are holding a lamb, administering a vaccine at the head chute, or operating a combine header, you cannot tap a 5-step form. QK Labs builds voice-first interaction layers into our apps so operators can speak naturally to create structured medical records, harvest poundage, and rotation moves in seconds.'
+        'Use field notes to record observations and supported voice dictation to help fill in forms. Review the details before saving, especially medication doses and withdrawal periods.'
     },
     {
       number: '02',
       title: 'Field Notes to Permanent Pedigree Migration',
       subtitle: 'Eliminating the kitchen table notebook backlog',
       description:
-        'Farmers jot urgent notes on tractor receipts, napkins, or quick phone notes during 3:00 AM calving checks. QK Farm Management features a dedicated Field Notes intake that converts rough pasture observations into permanent, registered animal dossiers with dam links and tag numbers with a single click.'
+        'Capture birth and intake observations in Field Notes, then use a note to start an animal record. Review and complete the animal details before saving it to the registry.'
     },
     {
       number: '03',
-      title: 'Deterministic Offline Storage First',
-      subtitle: 'Cellular signals stop long before your acreage ends',
+      title: 'Work with Unreliable Connectivity',
+      subtitle: 'Sync and backups still matter',
       description:
-        'We never make connectivity a prerequisite for daily operations. Every record is committed instantly to your local device database (IndexedDB/SQLite). Backups to Google Drive and multi-device sync run automatically in the background only when Wi-Fi becomes available.'
+        'The app keeps local records and can queue supported changes while offline. Sign in to sync across devices and check that pending changes finish; adding animals can require an online plan check. Export a backup before switching devices or clearing data.'
     },
     {
       number: '04',
-      title: 'Transparent Tiered Pricing: $9.99, $14.99 & $19.99',
-      subtitle: 'Honest tools without enterprise lock-in or surprise fees',
+      title: 'Plans That Grow with Your Farm',
+      subtitle: 'Start free and upgrade when you need more',
       description:
-        'Large ag-tech conglomerates charge thousands of dollars annually and monetize farmer yield data behind opaque terms. At QK Labs, we provide clear, accessible monthly plans: Basic ($9.99), Basic+ ($14.99 with Voice & Fiber), and Premium ($19.99 with Google Workspace reports) with complete 1-click CSV database export.'
+        'The free plan supports up to 20 animals. Basic and Basic + QR support up to 100, while Pro Unlimited removes the animal limit. Paid subscriptions are managed through the Android app and Google Play.'
     }
   ];
 
@@ -47,10 +47,10 @@ export const DesignPhilosophy: React.FC<DesignPhilosophyProps> = ({ onContactDev
             <span>DESIGN PHILOSOPHY</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-balance">
-            How we design productivity software that actually lasts in the field.
+            Designing practical tools for real work.
           </h2>
           <p className="mt-4 text-slate-300 text-base leading-relaxed">
-            Most software companies build for tech workers sitting at double-monitor desks. At QK Labs, our mandate is building for hands covered in diesel, dirt, and lanolin—shortening input time, preventing errors, and giving operators their hours back.
+            QK Labs builds software around the work people actually do. With QK Farm Management, that means making farm records easier to organize in the field and the office.
           </p>
         </div>
 

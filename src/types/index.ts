@@ -1,16 +1,7 @@
 export type ActiveView = 'home' | 'farm-management' | 'privacy' | 'contact';
 
-export interface ContactTicket {
-  id: string;
-  name: string;
-  email: string;
-  category: 'bug_report' | 'feature_request' | 'design_inquiry' | 'general_support';
-  urgency: 'low' | 'normal' | 'high' | 'critical';
-  app: string;
-  message: string;
-  createdAt: string;
-  status: 'received' | 'in_review' | 'resolved';
-}
+export type ContactCategory = 'bug_report' | 'feature_request' | 'design_inquiry' | 'general_support';
+export type ContactUrgency = 'low' | 'normal' | 'high' | 'critical';
 
 export interface FieldPlot {
   id: string;
